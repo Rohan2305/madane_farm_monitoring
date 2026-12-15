@@ -1,0 +1,12 @@
+services:
+  agri-alert-service:
+    container_name: agri-alert-service
+    build:
+      context: ./alert-service
+      dockerfile: Dockerfile
+      network: host
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
